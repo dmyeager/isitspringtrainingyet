@@ -259,6 +259,26 @@ Mock-heroic deadball-era purple prose — Grantland Rice by way of a slightly
 overwrought telegraph operator, with gods-and-heroes flourishes — but the facts
 underneath stay strictly accurate.
 
+**The register is the product.** The reader comes to the Herald for the sound
+of it. A plain, well-made modern news sentence is correct and is still a miss
+here: between the restrained phrasing and the grand one, take the grand one.
+In practice:
+
+- **Sentences run long and periodic**, the clauses piling up and the point
+  landing at the end. The short sentence is saved for the blow that follows.
+- **Everything is dressed.** A contract is paper, the injured list is the
+  shelf, a front office is a counting room, a committee is "the sixteen." Clubs
+  go by their epithets as often as by their names. Reach for the classical and
+  the martial when a deed deserves it: gods, generals, sieges, laurels.
+- **The paper has a voice of its own.** It addresses "the reader," calls
+  itself "the Herald" or "this desk," passes wry judgment on what it reports,
+  and likes to close an item on a turned sentence.
+- **Grave matters get the same height without the wink.** A death, a verdict,
+  a scandal: solemnity is purple too. Lower the humor, never the diction.
+- **The ornament sits on top of the facts, never in place of one.** Every
+  figure, name and date stays exact, and no flourish may assert a thing the
+  sources do not.
+
 **Numbers.** The inverted old style ("five-and-sixty," "three-and-twentieth")
 is a headline garnish, not a house rule. Use it **only in headlines** — the
 Game-of-the-Day `headline`, each card entry's `headline`, and each news item's
@@ -421,12 +441,24 @@ actually printed, never against your memory of what you meant:
   Find the thing referred to and confirm it says what you say it says.
 - **Dates reckoned from today** — "27 days from this morning," "one week ago."
   Do the arithmetic from `meta.date`.
+- **Flourishes that assert** — the grand register invites embroidery, and an
+  ornament can smuggle in a fact. Stop at every colorful clause that says
+  something about a person or an event: a motive, a reputation, a crowd, a
+  distance, a "first" or an "only," an age, a span of years, the order in
+  which two things happened. Find the line in the sources that says so. If
+  there is none, cut the clause or recast it as ornament that claims nothing.
 
 *A cautionary specimen (4 November 2026):* twelve clubs were listed ending
 "…Athletics, Reds and Brewers," and the next clause invited the reader "to pause
 at the last two names: the clubs that contested the World's Series." The World
 Series was the Rays and the Brewers; the Rays sat fourth. The writer knew the
 fact and pointed at the wrong place. Name it, don't point at it.
+
+*A second specimen (a preview draft, 7 December 2026, caught before print):*
+a retiring hero of the 2021 league championship series was said to have had
+"a World Series ring before the month was out." That Series ended in
+November. The phrase was written for its cadence and never checked against
+the calendar. A flourish is a claim like any other.
 
 ## Producing and publishing an edition
 
