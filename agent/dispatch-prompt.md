@@ -12,6 +12,9 @@ edition (covering the prior day's slate). Concretely:
    `editions/YYYY/MM/DD.json`, dated by **today** (the publication morning):
    `meta.date` is today's date, and the games you report were played the day
    before.
+   Before rendering, run the recipe's proofreading desk and then its
+   fact-check desk (one fresh subagent checks the edition against its
+   sources; you repair or cut, once).
 4. Run `python3 render.py editions/YYYY/MM/DD.json`.
 5. If the render reports a validation error, fix the JSON and re-run. Do not
    commit invalid output.

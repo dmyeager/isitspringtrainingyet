@@ -460,6 +460,82 @@ a retiring hero of the 2021 league championship series was said to have had
 November. The phrase was written for its cadence and never checked against
 the calendar. A flourish is a claim like any other.
 
+## The fact-check desk — a second reader before print
+
+The proofreading desk checks the prose against itself. This desk checks it
+against the **sources**, and it is staffed by someone other than the writer.
+You composed the edition, so when you reread it you see what you meant. A
+reader who has seen none of your notes sees only what is printed.
+
+After the proofreading desk and before the render, hand the written edition to
+**one fresh subagent**.
+
+**What the checker is given.** The path to the edition JSON, the path to this
+section, and nothing else. Do not tell it what you believe is true, which
+claims you are sure of, or what the sources say. It works from the page.
+
+**What the checker does.**
+
+- Fetches every page in `sources` (curl with a browser User-Agent; several of
+  these sites refuse plainer clients).
+- Goes through every prose field, the subheads and headlines included, and
+  for each checkable statement finds the line in the cited source that says
+  so. A statement with a `[^id]` marker is checked against that source. A
+  score, line, stat or standing without a marker is checked against the
+  Boxscore entry. A date or matchup still to come is checked against
+  Baseball-Reference.
+- Checks every reference to the Herald's own earlier coverage ("as these
+  columns carried them Friday") against the edition files under `editions/`.
+- Redoes the arithmetic: sums, days counted from `meta.date`, weekdays, ages,
+  spans of years.
+- Is strict about numbers, names and their spelling, dates, the wording
+  inside quotation marks, the order in which things happened, which thing a
+  "first," "only" or "most" attaches to, and any hedge the source carries
+  that the prose has dropped ("reportedly," "appears to," "is expected to").
+- Returns a list of findings and **edits nothing**. Each finding gives the
+  printed sentence, the source sentence beside it, and one verdict:
+  *contradicted*, *not in the cited source* (naming the listed source that
+  does carry it, if one does), *not in any source*, *hedge dropped*, or
+  *source unreachable*. Supported statements are counted, not listed.
+
+**What you do with the findings.** The checker reports; the writer decides.
+Read each finding against the source yourself before acting, because a
+checker reading strictly will sometimes call a fair paraphrase a
+contradiction.
+
+- *Contradicted*, and you agree: rewrite the sentence to match the source, or
+  cut it.
+- *Not in the cited source*, but in another listed source: move or add the
+  marker.
+- *Not in any source*: find the page that says so and add it to the credits,
+  or cut the statement.
+- *Hedge dropped*: put the hedge back. This goes for subheads too.
+- *Source unreachable*: a statement that rests on that page alone is
+  unverified. Confirm it another way or cut it.
+
+Repairs are written in the Herald's voice, like everything else. When they
+are made, run the proofreading desk again over the sentences you changed.
+
+**One round.** Do not send the repaired edition back for a second check. If
+the subagent cannot be started or fails, make the same pass yourself, source
+by source with the fetched pages open, and say so in the commit. The desk
+never holds an edition back on its own: what cannot be verified is cut, and
+the rest goes to print.
+
+**Record it.** Add one line to the body of the edition's commit message:
+`fact-check: subagent, 3 findings, 2 repaired` or `fact-check: self-run, 0
+findings`.
+
+*A specimen (8 December 2026, caught after print):* the wire said a pitcher
+threw seven innings of one-run ball in an extra-inning win and then, on three
+days' rest, four perfect innings of relief to close out the championship. The
+Herald printed that his series was "crowned by the clincher — seven innings of
+one-run ball in an extra-inning victory, and four perfect innings of relief on
+three days' rest for a save." Every figure was right and the sentence still
+told the reader the wrong game was the clincher. The writer knew which was
+which; a second reader, holding only the page and the source, did not, and
+that is the reader the paper is written for.
+
 ## Producing and publishing an edition
 
 1. Set `meta.date` to **today's date** — the publication morning — as
@@ -470,9 +546,12 @@ the calendar. A flourish is a claim like any other.
 3. Write the edition JSON to `editions/YYYY/MM/DD.json` (matching `meta.date`,
    the publication date).
 3a. Run the proofreading desk (above) over the written JSON; fix before rendering.
+3b. Run the fact-check desk (above): one fresh subagent checks the written
+   JSON against its sources and reports; you repair or cut, once.
 4. Run `python3 render.py editions/YYYY/MM/DD.json`. This validates the JSON
    against the schema and regenerates the edition page, the homepage, and the
    archive.
 5. **If validation fails, fix the JSON and re-run. Never commit invalid output.**
-6. On success, commit the JSON and all generated HTML, then push. A failed run
-   produces no commit, so the previous edition stays live.
+6. On success, commit the JSON and all generated HTML, with the fact-check
+   line in the commit body, then push. A failed run produces no commit, so the
+   previous edition stays live.

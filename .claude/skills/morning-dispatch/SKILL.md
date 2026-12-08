@@ -46,9 +46,10 @@ The edition is **dated by its publication morning (today)** and reports **yester
      has at least the boxscore entry.
 6. Write it to `editions/YYYY/MM/DD.json` (today's date).
 6a. **Proofread pass (required).** Per `recipe.md`'s "The proofreading desk": reread every prose field and check each list position, count, back-reference, and date-from-today against the printed text, not your memory. Name items outright rather than by position. Fix the JSON before rendering.
+6b. **Fact-check pass (required).** Per `recipe.md`'s "The fact-check desk": start **one fresh subagent** and give it only the path to the edition JSON and the instruction to read that section of `recipe.md` and follow "What the checker does" — no notes, no summary of what you believe. It re-fetches every page in `sources`, checks each printed statement against the cited page, and returns findings without editing anything. Read each finding against the source yourself, then repair or cut per the recipe, and re-proofread the sentences you changed. **One round only.** If no subagent can be started, make the same pass yourself and record it as self-run.
 7. Render (from the repo root): `python3 render.py editions/YYYY/MM/DD.json`. On a validation error, fix the JSON and re-run until it exits 0.
 8. (Optional) open `index.html` to eyeball it.
-9. Commit the JSON + regenerated `index.html`, `archive.html`, and the edition page — `git commit -m "edition: YYYY-MM-DD"` — then `git push`. Pages redeploys in ~a minute.
+9. Commit the JSON + regenerated `index.html`, `archive.html`, and the edition page — `git commit -m "edition: YYYY-MM-DD" -m "fact-check: subagent, N findings, M repaired"` (or `fact-check: self-run, …`) — then `git push`. Pages redeploys in ~a minute.
 
 ## Fail-safe
 
@@ -68,4 +69,6 @@ A failed or incomplete run must produce **no commit** — the previous edition s
 | Citing `boxscore.email/mlb` (undated) in `sources` | Link shows a different edition tomorrow — dishonest citation | Cite the dated permalink for the edition actually used; verify it resolves |
 | Inventing/guessing a byline for a source | Credits a person who didn't write it | Include `author` only when the page displays a byline; otherwise omit it |
 | Pointing at a list by position ("pause at the last two names") without checking what's actually last | 2026-11-04: twelve clubs listed ending "Reds and Brewers"; the sentence said the last two contested the World Series — it was the Rays and Brewers | Do the step 6a proofread pass (`recipe.md` → "The proofreading desk"); name the items outright rather than by position, and verify every count/back-reference/date-from-today against the printed text |
+| Printing a sentence whose figures are all right but whose arrangement says something the source does not | 2026-12-08: a pitcher's seven-inning start and his four-inning save were run together so the start read as the clincher; it was the save | Do the step 6b fact-check pass (`recipe.md` → "The fact-check desk") with a fresh subagent that sees only the edition and its sources |
+| Telling the fact-checker what you believe, or letting it rewrite the prose | A briefed checker confirms the brief; a rewriting checker flattens the voice | Give it the edition path and the recipe section only; it reports, you decide and repair |
 | Writing a playoff game as a two-sentence card note, or forgetting `meta.postseason` | October games read like a Tuesday in June; the site keeps its summer layout and "hot stove" wording on off days | Set the flag by b-ref's dates; give every postseason game a headline, subtitle, and a full-length body |

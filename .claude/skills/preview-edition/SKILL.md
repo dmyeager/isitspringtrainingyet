@@ -78,6 +78,16 @@ scratchpad — never commit the raw HTML. Never fabricate; omit the unverifiable
    real edition: check every list position, count, back-reference, and
    date-from-today against the printed text. Note in your report anything the
    pass caught and fixed (that is the evidence the step is earning its keep).
+5b. **Fact-check pass**, per `recipe.md`'s "The fact-check desk" — same as a
+   real edition: one fresh subagent, given only the path to
+   `preview/edition.json` and the instruction to read that section of
+   `recipe.md` and follow "What the checker does." It reports; you repair or
+   cut, once. Tell it to keep its fetched pages under `preview/`, to use
+   literal absolute paths with no `cd`, and never to run inline code
+   (`python3 -c`, heredocs): on this machine each of those prompts the
+   person. It reads with the Read tool or plain `grep`, and any helper goes in
+   a script file under `preview/`. Include in your report the count of findings, what each
+   was, and what you did about it.
 6. Render it: `python3 render.py --preview preview/edition.json preview/index.html`.
    On a validation error, fix the JSON and re-run until it exits 0 — the same
    schema gate a real edition faces.
